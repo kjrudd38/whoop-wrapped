@@ -220,7 +220,7 @@ f'<div class="huge" style="font-size:150px">{count(r["best"], suf="%", at=.5)}</
 <div data-pop=".55" style="display:flex;justify-content:center;margin-top:10px">{band_img(330)}</div>
 <div class="sub" data-in=".9" style="margin-top:24px;font-size:34px;color:#fff">Connect your WHOOP to Tarin. It pulls your whole history and builds your Wrapped with Claude.</div>
 <div class="card" data-in="1.15" style="margin-top:34px;padding:30px 40px;display:flex;justify-content:space-between;align-items:center">
-<span class="unit" style="font-size:44px">Free beta</span><span style="font-size:30px;font-weight:600">trainonai.com</span></div>"""))
+<span class="unit" style="font-size:44px">Free beta</span><span style="display:flex;align-items:center;gap:18px;font-size:30px;font-weight:600"><img data-img="tarin" style="height:72px;border-radius:16px">trainonai.com</span></div>"""))
     return out
 
 
@@ -240,7 +240,7 @@ h1{font-family:'Barlow Condensed';font-weight:800;text-transform:uppercase;font-
 .huge{font-family:'Barlow Condensed';font-weight:800;line-height:.82;letter-spacing:-.01em}
 .unit{font-family:'Barlow Condensed';font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 .sub{font-size:31px;line-height:1.38;color:rgba(255,255,255,.78);font-weight:500}
-.foot{position:absolute;left:80px;right:80px;bottom:62px;display:flex;justify-content:flex-end;font-size:18px;
+.foot{position:absolute;left:80px;right:80px;bottom:62px;display:flex;justify-content:flex-end;align-items:center;gap:16px;font-size:18px;
 letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45);font-weight:600;z-index:2}
 .stats{display:flex;margin-top:56px}
 .stat{flex:1;padding-left:26px;border-left:2px solid rgba(255,255,255,.16)}
@@ -313,7 +313,13 @@ stage.addEventListener('click',e=>{const r=stage.getBoundingClientRect();go(cur+
 addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(cur+1);else if(e.key==='ArrowLeft')go(cur-1);
   else if(e.key==='p'){paused=!paused;if(paused)pausedAt=performance.now();else t0+=performance.now()-pausedAt;}});
 go(0);
+// render.py drives this: show slide i frozen at time t, with the auto-advance loop off.
+let manual=false;
+window.__wrap={n:slides.length,hold:HOLD,frame(i,t){manual=true;document.getElementById('hint').style.display='none';
+  stage.style.transform='none';stage.style.left='0';stage.style.top='0';
+  go(i);const s=slides[cur];bg(t,JSON.parse(s.dataset.col));render(s,t);bars.forEach((b,k)=>b.style.width=k<cur?'100%':k>cur?'0':Math.min(100,t/HOLD*100)+'%');}};
 (function loop(now){
+  if(manual)return;
   const t=paused?(pausedAt-t0)/1000:(now-t0)/1000;
   if(!paused&&t>HOLD){go(cur+1);}
   const s=slides[cur];bg(still?4:t,JSON.parse(s.dataset.col));render(s,still?99:t);
@@ -335,9 +341,9 @@ def build(data):
 <div id="stage"><canvas id="bg"></canvas>
 <div class="top"><div style="display:flex;align-items:center;gap:18px"><img data-img="{LOGO}" style="height:64px"><span class="brand">WRAPPED</span></div><div class="dots"></div></div>
 {body}
-<div class="foot">Made with Tarin</div></div>
+<div class="foot"><span>Made with Tarin</span><img data-img="tarin" style="height:46px;border-radius:11px"></div></div>
 <div id="hint">Tap right for next, left for back. Arrow keys work too. P pauses.</div>
-<script>const IMG={{logo:"{asset('whoop-logo-white.png')}",band:"{asset('whoop-band.png')}"}};
+<script>const IMG={{logo:"{asset('whoop-logo-white.png')}",band:"{asset('whoop-band.png')}",tarin:"{asset('tarin-icon.png')}"}};
 document.querySelectorAll('img[data-img]').forEach(e=>e.src=IMG[e.dataset.img]);</script>
 <script>{JS}</script></body></html>"""
 
