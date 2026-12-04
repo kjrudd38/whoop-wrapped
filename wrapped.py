@@ -136,7 +136,7 @@ def slides(d):
 <div class="eyebrow" data-in=".1">Peak strain</div><h1 data-in=".2">Maxed<br>out</h1>
 <div data-pop=".35" style="display:flex;justify-content:center;margin-top:40px">{ring(p["value"]/21, BLUE, 560, 42,
 f'<div class="huge" style="font-size:230px">{count(p["value"], dec=1, at=.5)}</div><div class="unit" style="font-size:40px;color:rgba(255,255,255,.65)">of 21 strain</div>')}</div>
-<div class="sub" data-in="1.3" style="margin-top:46px;text-align:center">{day_label(p["date"])}. My hardest day of the year.<br>WHOOP's scale stops at 21.</div>"""))
+<div class="sub" data-in="1.3" style="margin-top:46px;text-align:center">{day_label(p["date"])}. My hardest day.<br>WHOOP's scale stops at 21.</div>"""))
 
     # 6 recovery
     r = d.get("recovery")
@@ -148,7 +148,7 @@ f'<div class="huge" style="font-size:230px">{count(p["value"], dec=1, at=.5)}</d
 <div class="eyebrow" data-in=".1">Recovery</div><h1 data-in=".2">Bounced<br>back</h1>
 <div style="display:flex;align-items:center;gap:56px;margin-top:40px"><div data-pop=".35">{ring(r["best"]/100, GREEN, 380, 34,
 f'<div class="huge" style="font-size:150px">{count(r["best"], suf="%", at=.5)}</div><div class="unit" style="font-size:30px;color:rgba(255,255,255,.65)">peak recovery</div>')}</div>
-<div class="sub" data-in=".8" style="font-size:33px">My best day<br>was {day_label(r["best_date"])}.<br>Average all year:<br><b style="color:#fff">{r["avg"]:.0f}%</b>.</div></div>
+<div class="sub" data-in=".8" style="font-size:33px">My best day<br>was {day_label(r["best_date"])}.<br>Average:<br><b style="color:#fff">{r["avg"]:.0f}%</b>.</div></div>
 <div style="margin-top:60px;height:36px;border-radius:18px;overflow:hidden"><div data-grow="100" data-at="1.0" style="display:flex;gap:6px;width:0;height:36px">{seg_html}</div></div>
 <div class="stats" data-in="1.4" style="margin-top:34px">{legend}</div>"""))
 
@@ -170,8 +170,11 @@ f'<div class="huge" style="font-size:150px">{count(r["best"], suf="%", at=.5)}</
     if c and c.get("active_dates"):
         on = {dt.date.fromisoformat(x) for x in c["active_dates"]}
         end = dt.date.fromisoformat(c.get("end") or rng.get("end") or f"{year}-12-31")
+        # Start at the first month with WHOOP data, so a member who got the band in the fall
+        # doesn't get eight empty rows.
+        first = min([dt.date.fromisoformat(rng["start"])] if rng.get("start") else [] + [min(on)])
         grid = ""
-        for mth in range(1, 13):
+        for mth in range(first.month if first.year == year else 1, 13):
             cells = ""
             for dd in range(1, 32):
                 try:
