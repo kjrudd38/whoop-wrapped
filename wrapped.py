@@ -224,8 +224,8 @@ f'<div class="huge" style="font-size:150px">{count(r["best"], suf="%", at=.5)}</
 CSS = """
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:100%;height:100%;background:#050506;overflow:hidden}
-body{font-family:Inter,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;display:grid;place-items:center;user-select:none}
-#stage{position:relative;width:1080px;height:1350px;flex:none;overflow:hidden;transform-origin:center center;cursor:pointer}
+body{font-family:Inter,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;user-select:none}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1350px;overflow:hidden;transform-origin:center center;cursor:pointer}
 #bg{position:absolute;inset:0;width:1080px;height:1350px}
 .slide{position:absolute;inset:0;padding:148px 80px 84px;display:none}.slide.on{display:block}
 .top{position:absolute;left:80px;right:80px;top:84px;display:flex;justify-content:space-between;align-items:center;z-index:2}
@@ -247,7 +247,8 @@ letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45);font-w
 .stat b span{font:inherit;color:inherit;letter-spacing:inherit}
 .card{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.12);border-radius:28px}
 .c{display:block;width:23px;height:23px;border-radius:6px}
-#hint{position:fixed;bottom:10px;left:0;right:0;text-align:center;font:12px Inter,sans-serif;color:rgba(255,255,255,.35)}
+#hint{position:fixed;bottom:10px;left:0;right:0;text-align:center;font:12px Inter,sans-serif;color:rgba(255,255,255,.35);animation:hint 6s forwards}
+@keyframes hint{0%,70%{opacity:1}100%{opacity:0}}
 """
 
 JS = r"""
@@ -260,7 +261,7 @@ const dpr=Math.min(2,window.devicePixelRatio||1); cv.width=1080*dpr; cv.height=1
 const slides=[...document.querySelectorAll('.slide')], dots=document.querySelector('.dots');
 dots.innerHTML=slides.map(()=>'<i><b></b></i>').join('');
 const bars=[...dots.querySelectorAll('b')];
-function fit(){const s=Math.min(innerWidth/1080,innerHeight/1350);stage.style.transform=`scale(${s})`;}
+function fit(){const s=Math.min(innerWidth/1080,innerHeight/1350);stage.style.transform=`translate(-50%,-50%) scale(${s})`;}
 addEventListener('resize',fit);fit();
 function rgba(hex,a){const n=parseInt(hex.slice(1),16);return `rgba(${n>>16},${(n>>8)&255},${n&255},${a})`;}
 function capsule(x,y,w,h,rot,col){g.save();g.translate(x,y);g.rotate(rot);
