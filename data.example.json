@@ -1,0 +1,19 @@
+{
+  "name": "Kevin",
+  "year": 2026,
+  "range": {"start": "2026-09-19", "end": "2026-10-05"},
+  "total_hours": 11.6,
+  "workouts": 9,
+  "sports": [
+    {"name": "Walking", "hours": 8.5, "count": 4},
+    {"name": "Running", "hours": 2.8, "count": 4},
+    {"name": "Activity", "hours": 0.3, "count": 1}
+  ],
+  "top_sport": {"name": "Walking", "hours": 8.5, "count": 4, "avg_min": 128, "share_pct": 73},
+  "big_workout": {"sport": "Walking", "date": "2026-09-19", "duration_min": 383, "strain": 20.5, "avg_hr": 132, "max_hr": 183, "kcal": 3675},
+  "peak_strain": {"value": 20.6, "date": "2026-09-19"},
+  "recovery": {"best": 87, "best_date": "2026-09-21", "avg": 53, "green": 3, "yellow": 10, "red": 3},
+  "hrv": {"best": 95.8, "date": "2026-09-22", "lowest_rhr": 40},
+  "calendar": {"end": "2026-12-04", "active_dates": ["2026-09-19", "2026-09-23", "2026-09-24", "2026-09-28", "2026-10-02", "2026-10-04"], "longest_streak": 2, "busiest_month": "September"},
+  "sleep": {"hours": 93.5, "nights": 16, "avg_hours": 5.85, "best_score": 89, "best_date": "2026-09-21"}
+}
